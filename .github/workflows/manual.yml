@@ -13,3 +13,5 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - run: echo "${{ inputs.log-level }}"
+            - if: inputs.log-level == 'error'
+              run: exit 1
